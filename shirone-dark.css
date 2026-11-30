@@ -254,6 +254,17 @@ main .gsc-loading-image {
   margin: 0;
 }
 
+/* 只保留「N 个表情」这个计数徽章：快捷表情按钮与「登录后可添加回应」
+   会把这一小块撑到 58px 高，塞进标题行右侧过于拥挤。计数仍可点击，
+   点开就是完整的表情菜单。 */
+.gsc-direct-reaction-buttons {
+  display: none;
+}
+
+.gsc-reactions-menu summary {
+  white-space: nowrap;
+}
+
 /* 给右侧的反应按钮留出空间，避免与评论数重叠 */
 .gsc-left-header {
   display: flex;
