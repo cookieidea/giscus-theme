@@ -32,9 +32,9 @@ and you will spend that time debugging a stylesheet the browser never fetched.
 Tag URLs are immutable, so what you test is what visitors get.
 
 ```
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-light.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-dark.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-light.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-dark.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone.css
 ```
 
 Pin a commit SHA instead of a tag if you want to track a single unreleased fix:
@@ -59,7 +59,7 @@ updates. Bump the tag after changing the CSS so the URL changes with it.
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-light.css"
+        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-light.css"
         data-lang="zh-CN"
         crossorigin="anonymous"
         async>
@@ -70,8 +70,8 @@ For dark mode, swap `data-theme` on the fly:
 
 ```js
 const theme = document.documentElement.classList.contains('dark')
-  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-dark.css'
-  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-light.css';
+  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-dark.css'
+  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-light.css';
 
 document.querySelector('iframe.giscus-frame')?.contentWindow?.postMessage(
   { giscus: { setConfig: { theme } } },
@@ -95,8 +95,8 @@ giscus:
   categoryId: "DIC_kwDOWAAxjM4DMPJM"
   mapping: "pathname"
   theme:
-    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-light.css"
-    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.1.0/shirone-dark.css"
+    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-light.css"
+    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.2.0/shirone-dark.css"
 ```
 
 ## Preview
@@ -130,9 +130,13 @@ is a neutral tone ramp and does not need to change.
 
 ## Notes
 
-- Fonts cannot be inherited across the iframe boundary. The theme falls back to a
-  geometric system stack. To match the blog exactly, add an `@font-face` for
-  Outfit at the top of the CSS — giscus allows `@font-face`, but not `@import`.
+- **Fonts**: iframe documents cannot inherit the host page's `@font-face`, so the
+  theme loads Outfit (Shirone's Latin face) from the fontsource CDN, one ~10 KB
+  `woff2` per weight. Chinese text falls back to the visitor's system stack —
+  shipping a full CJK webfont for a comment widget is not worth several MB. If
+  you self-host a CJK face and want the widget to match exactly, add your own
+  `@font-face` before the rules and put its family first in the `body`
+  `font-family` list. giscus allows `@font-face`, but not `@import`.
 - giscus's `gsc-*` class names and DOM structure are not a stable API. This theme
   only uses them for corner radius, borders, and chip shapes, so an upstream
   refactor degrades gracefully instead of breaking the comment box.

@@ -14,6 +14,44 @@
  * MIT License · Copyright (c) 2026 CookieIdea
  */
 
+/* ── 字体 ──────────────────────────────────────────────────────────
+ * iframe 有独立文档，拿不到宿主页面的 @font-face。这里从 jsDelivr 拉
+ * Shirone 的西文字体 Outfit（fontsource 官方包，latin 子集，每个约 10KB）。
+ * 中文仍走宿主系统栈：完整中文字体动辄数 MB，为一个评论区加载不划算；
+ * 需要完全一致时可自行加 @font-face 覆盖 --shirone-font-cjk。
+ * ----------------------------------------------------------------- */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.2.5/files/outfit-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.2.5/files/outfit-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.2.5/files/outfit-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.2.5/files/outfit-latin-700-normal.woff2") format("woff2");
+}
+
 main {
   /* ── syntax highlighting ─────────────────────────────────────── */
   --color-prettylights-syntax-comment: #86777e;
