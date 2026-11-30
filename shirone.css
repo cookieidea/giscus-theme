@@ -161,9 +161,19 @@ main {
   }
 }
 
+/* ── root surface ───────────────────────────────────────────────── */
+/* The Primer variables above live on <main>, which html/body cannot read,
+   so the iframe's root background is pinned here explicitly. Without it the
+   iframe falls back to the UA default and the thread can sit on a white strip. */
+html,
+body {
+  background-color: #fff8f9;
+  color-scheme: light;
+}
+
+
 /* ── typography ────────────────────────────────────────────────── */
 body {
-  background-color: var(--color-canvas-default);
   font-family:
     "Outfit",
     "PingFang SC",
@@ -264,6 +274,12 @@ main .gsc-loading-image {
 }
 
 @media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background-color: #120d0f;
+    color-scheme: dark;
+  }
+
   main .gsc-loading-image {
     background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
   }
