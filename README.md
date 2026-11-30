@@ -32,9 +32,9 @@ and you will spend that time debugging a stylesheet the browser never fetched.
 Tag URLs are immutable, so what you test is what visitors get.
 
 ```
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-light.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-dark.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-light.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-dark.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone.css
 ```
 
 Pin a commit SHA instead of a tag if you want to track a single unreleased fix:
@@ -59,7 +59,7 @@ updates. Bump the tag after changing the CSS so the URL changes with it.
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-light.css"
+        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-light.css"
         data-lang="zh-CN"
         crossorigin="anonymous"
         async>
@@ -70,8 +70,8 @@ For dark mode, swap `data-theme` on the fly:
 
 ```js
 const theme = document.documentElement.classList.contains('dark')
-  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-dark.css'
-  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-light.css';
+  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-dark.css'
+  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-light.css';
 
 document.querySelector('iframe.giscus-frame')?.contentWindow?.postMessage(
   { giscus: { setConfig: { theme } } },
@@ -95,8 +95,8 @@ giscus:
   categoryId: "DIC_kwDOWAAxjM4DMPJM"
   mapping: "pathname"
   theme:
-    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-light.css"
-    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.3.1/shirone-dark.css"
+    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-light.css"
+    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.4.0/shirone-dark.css"
 ```
 
 ## Preview
