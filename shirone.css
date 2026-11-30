@@ -5,10 +5,10 @@
  * Use this only when giscus should follow the OS rather than your site's own
  * theme switch. If your site toggles its own dark mode (as Shirone does), use
  * shirone-light.css and shirone-dark.css with giscus's theme.light/theme.dark
- * instead, so both stay in sync.
+ * instead, so both stay in sync — and so the host can inject live colours.
  *
  * Usage:
- *   data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone.css"
+ *   data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone.css"
  *
  * MIT License · Copyright (c) 2026 CookieIdea
  */
@@ -45,36 +45,32 @@ main {
   --color-prettylights-syntax-brackethighlighter-angle: #695b62;
   --color-prettylights-syntax-sublimelinter-gutter-mark: #bfadb5;
 
-  /* ── surfaces (M3 tone ladder) ───────────────────────────────── */
-  --color-canvas-default: #fff8f9;
-  --color-canvas-overlay: #ffffff;
-  --color-canvas-inset: #faeaf0;
-  --color-canvas-subtle: #fff0f5;
+  /* ── Primer roles, driven by the token layer in :root ─────────── */
+  --color-canvas-default: var(--shirone-canvas);
+  --color-canvas-overlay: var(--shirone-canvas-overlay);
+  --color-canvas-inset: var(--shirone-canvas-inset);
+  --color-canvas-subtle: var(--shirone-canvas-subtle);
 
-  /* ── text ────────────────────────────────────────────────────── */
-  --color-fg-default: #3b2f35;
-  --color-fg-muted: #695b62;
-  --color-fg-subtle: #86777e;
+  --color-fg-default: var(--shirone-fg);
+  --color-fg-muted: var(--shirone-fg-muted);
+  --color-fg-subtle: var(--shirone-fg-subtle);
 
-  /* ── outlines ────────────────────────────────────────────────── */
-  --color-border-default: #e6d5dd;
-  --color-border-muted: #f0dee5;
+  --color-border-default: var(--shirone-border);
+  --color-border-muted: var(--shirone-border-muted);
   --color-neutral-muted: rgb(134 119 126 / 15%);
 
-  /* ── primary ─────────────────────────────────────────────────── */
-  --color-accent-fg: #824f6e;
-  --color-accent-emphasis: #824f6e;
-  --color-accent-muted: rgb(130 79 110 / 35%);
-  --color-accent-subtle: #fdbce1;
+  --color-accent-fg: var(--shirone-primary);
+  --color-accent-emphasis: var(--shirone-primary);
+  --color-accent-muted: color-mix(in srgb, var(--shirone-primary) 35%, transparent);
+  --color-accent-subtle: var(--shirone-primary-container);
 
-  /* ── semantic states ─────────────────────────────────────────── */
   --color-success-fg: #3f6b4f;
   --color-attention-fg: #8a5a1f;
   --color-attention-muted: rgb(196 150 60 / 35%);
   --color-attention-subtle: #fdf0d5;
-  --color-danger-fg: #a8364b;
+  --color-danger-fg: var(--shirone-danger);
   --color-danger-muted: rgb(168 54 75 / 35%);
-  --color-danger-subtle: #ffd9de;
+  --color-danger-subtle: var(--shirone-danger-container);
 
   /* ── shadows: M3E keeps elevation flat ───────────────────────── */
   --color-primer-shadow-inset: 0 0 transparent;
@@ -82,95 +78,7 @@ main {
   --color-scale-blue-1: #fdbce1;
   --color-social-reaction-bg-hover: #f5e4ea;
   --color-social-reaction-bg-reacted-hover: #fdbce1;
-
-  /* ── theme-agnostic hooks, used by the rules below ───────────── */
-  --shirone-on-accent: #fff7f8;
-  --shirone-accent-hover: #6d3f5c;
-
-  color-scheme: light;
 }
-
-@media (prefers-color-scheme: dark) {
-  main {
-    --color-prettylights-syntax-comment: #b7a7ae;
-    --color-prettylights-syntax-constant: #edcfff;
-    --color-prettylights-syntax-entity: #ecb8d4;
-    --color-prettylights-syntax-storage-modifier-import: #f4e1e8;
-    --color-prettylights-syntax-entity-tag: #9ed4ae;
-    --color-prettylights-syntax-keyword: #ff97a3;
-    --color-prettylights-syntax-string: #fdbce1;
-    --color-prettylights-syntax-variable: #f2c48d;
-    --color-prettylights-syntax-brackethighlighter-unmatched: #ff97a3;
-    --color-prettylights-syntax-invalid-illegal-text: #120d0f;
-    --color-prettylights-syntax-invalid-illegal-bg: #f97386;
-    --color-prettylights-syntax-carriage-return-text: #120d0f;
-    --color-prettylights-syntax-carriage-return-bg: #f97386;
-    --color-prettylights-syntax-string-regexp: #9ed4ae;
-    --color-prettylights-syntax-markup-list: #f2c48d;
-    --color-prettylights-syntax-markup-heading: #ecb8d4;
-    --color-prettylights-syntax-markup-italic: #f4e1e8;
-    --color-prettylights-syntax-markup-bold: #f4e1e8;
-    --color-prettylights-syntax-markup-deleted-text: #ff97a3;
-    --color-prettylights-syntax-markup-deleted-bg: #3a1420;
-    --color-prettylights-syntax-markup-inserted-text: #b6e8c6;
-    --color-prettylights-syntax-markup-inserted-bg: #14311f;
-    --color-prettylights-syntax-markup-changed-text: #f2c48d;
-    --color-prettylights-syntax-markup-changed-bg: #3a2a12;
-    --color-prettylights-syntax-markup-ignored-text: #f4e1e8;
-    --color-prettylights-syntax-markup-ignored-bg: #2d2328;
-    --color-prettylights-syntax-meta-diff-range: #edcfff;
-    --color-prettylights-syntax-brackethighlighter-angle: #b7a7ae;
-    --color-prettylights-syntax-sublimelinter-gutter-mark: #51444b;
-
-    --color-canvas-default: #120d0f;
-    --color-canvas-overlay: #1f171c;
-    --color-canvas-inset: #0c0809;
-    --color-canvas-subtle: #181115;
-
-    --color-fg-default: #f4e1e8;
-    --color-fg-muted: #b7a7ae;
-    --color-fg-subtle: #807178;
-
-    --color-border-default: #3a2f35;
-    --color-border-muted: #2d2328;
-    --color-neutral-muted: rgb(183 167 174 / 15%);
-
-    --color-accent-fg: #ecb8d4;
-    --color-accent-emphasis: #ecb8d4;
-    --color-accent-muted: rgb(236 184 212 / 35%);
-    --color-accent-subtle: #6e465e;
-
-    --color-success-fg: #9ed4ae;
-    --color-attention-fg: #f2c48d;
-    --color-attention-muted: rgb(242 196 141 / 30%);
-    --color-attention-subtle: #3a2a12;
-    --color-danger-fg: #ff97a3;
-    --color-danger-muted: rgb(255 151 163 / 30%);
-    --color-danger-subtle: #3a1420;
-
-    --color-primer-shadow-inset: 0 0 transparent;
-    --color-scale-gray-7: #261d22;
-    --color-scale-blue-8: #6e465e;
-    --color-social-reaction-bg-hover: #261d22;
-    --color-social-reaction-bg-reacted-hover: #6e465e;
-
-    --shirone-on-accent: #5a344b;
-    --shirone-accent-hover: #fec8e5;
-
-    color-scheme: dark;
-  }
-}
-
-/* ── root surface ───────────────────────────────────────────────── */
-/* The Primer variables above live on <main>, which html/body cannot read,
-   so the iframe's root background is pinned here explicitly. Without it the
-   iframe falls back to the UA default and the thread can sit on a white strip. */
-html,
-body {
-  background-color: #fff8f9;
-  color-scheme: light;
-}
-
 
 /* ── typography ────────────────────────────────────────────────── */
 body {
@@ -250,7 +158,7 @@ main .btn {
 main .btn-primary {
   background-color: var(--color-accent-emphasis);
   border-color: transparent;
-  color: var(--shirone-on-accent);
+  color: var(--shirone-on-primary);
 }
 
 main .btn-primary:hover:not(:disabled) {
@@ -269,15 +177,60 @@ main .btn:focus-visible {
 }
 
 /* ── loading states ───────────────────────────────────────────── */
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+}
+
 main .gsc-loading-image {
   background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
 }
 
+/* ── M3 token layer ────────────────────────────────────────────────
+ * Same token contract as the split files, with the dark values switched by
+ * the media query instead of by a separate stylesheet.
+ * ----------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --shirone-canvas: #fff8f9;
+  --shirone-canvas-overlay: #ffffff;
+  --shirone-canvas-inset: #faeaf0;
+  --shirone-canvas-subtle: #fff0f5;
+  --shirone-fg: #3b2f35;
+  --shirone-fg-muted: #695b62;
+  --shirone-fg-subtle: #86777e;
+  --shirone-border: #e6d5dd;
+  --shirone-border-muted: #f0dee5;
+  --shirone-primary: #824f6e;
+  --shirone-primary-container: #fdbce1;
+  --shirone-on-primary: #fff7f8;
+  --shirone-danger: #a8364b;
+  --shirone-danger-container: #ffd9de;
+  --shirone-accent-hover: #6d3f5c;
+}
+
+html,
+body {
+  background-color: var(--shirone-canvas);
+}
+
 @media (prefers-color-scheme: dark) {
-  html,
-  body {
-    background-color: #120d0f;
-    color-scheme: dark;
+  :root {
+  color-scheme: dark;
+  --shirone-canvas: #120d0f;
+  --shirone-canvas-overlay: #1f171c;
+  --shirone-canvas-inset: #0c0809;
+  --shirone-canvas-subtle: #181115;
+  --shirone-fg: #f4e1e8;
+  --shirone-fg-muted: #b7a7ae;
+  --shirone-fg-subtle: #807178;
+  --shirone-border: #3a2f35;
+  --shirone-border-muted: #2d2328;
+  --shirone-primary: #ecb8d4;
+  --shirone-primary-container: #6e465e;
+  --shirone-on-primary: #5a344b;
+  --shirone-danger: #ff97a3;
+  --shirone-danger-container: #3a1420;
+  --shirone-accent-hover: #fec8e5;
   }
 
   main .gsc-loading-image {
