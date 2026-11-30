@@ -224,6 +224,55 @@ main .gsc-loading-image {
   background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
 }
 
+
+/* ── 布局微调 ────────────────────────────────────────────────────── */
+/* giscus 在评论数下方又排了一行「– 由 xxx 提供支持」署名，与站点的
+   信息密度不符，去掉。 */
+.gsc-left-header em {
+  display: none;
+}
+
+/* 「N 个表情」自成一行，会把评论输入区整体推低。
+   它与评论数不在同一个 DOM 子树（reactions 在 .gsc-main 下，
+   输入区在 .gsc-comments > .gsc-comment-box 里），flex/grid 合并不了，
+   所以改成绝对定位贴到标题行右侧，主列不再为它留高度。 */
+.gsc-main {
+  position: relative;
+}
+
+.gsc-reactions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.gsc-reactions-count {
+  margin: 0;
+}
+
+/* 给右侧的反应按钮留出空间，避免与评论数重叠 */
+.gsc-left-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2rem;
+  padding-inline-end: 11rem;
+}
+
+@media (max-width: 640px) {
+  .gsc-left-header {
+    padding-inline-end: 7rem;
+  }
+
+  .gsc-reactions {
+    max-width: 7rem;
+  }
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * This is the injected surface: a host following a live colour scheme
  * replaces the whole block (see the header comment). The values below are
