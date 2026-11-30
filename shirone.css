@@ -258,6 +258,14 @@ main .gsc-loading-image {
   text-decoration: underline !important;
 }
 
+
+/* ── 评论数交给站点标题显示 ──────────────────────────────────────── */
+/* 「N 条评论」这一整行（含内建的评论数链接）在 iframe 里隐藏，
+   数量改由站点在「评论」标题旁的小字展示，避免两处重复。 */
+.gsc-header {
+  display: none !important;
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.

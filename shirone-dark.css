@@ -259,6 +259,14 @@ main .gsc-loading-image {
   text-decoration: underline !important;
 }
 
+
+/* ── 评论数交给站点标题显示 ──────────────────────────────────────── */
+/* 「N 条评论」这一整行（含内建的评论数链接）在 iframe 里隐藏，
+   数量改由站点在「评论」标题旁的小字展示，避免两处重复。 */
+.gsc-header {
+  display: none !important;
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * This is the injected surface: a host following a live colour scheme
  * replaces the whole block (see the header comment). The values below are
