@@ -324,11 +324,6 @@ main .gsc-loading-image {
 }
 
 
-/* 表情、评论列表等后续插入的块也统一走这个动画，避免各处节奏不一 */
-.gsc-reactions,
-.gsc-comments {
-  animation: gsc-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .gsc-comment-box-main > *,
@@ -370,9 +365,10 @@ main .gsc-loading-image {
 /* giscus 的 base 样式没有任何 transition，所有 hover / focus / active
    都是瞬变，和站点的 M3 手感不一致。这里统一补上颜色类过渡（不动布局
    属性，避免引起回流）。 */
+/* 注意：不要把 summary 放进来——它是表情菜单（details）的开关，
+   给它加过渡会影响菜单展开。 */
 button,
 a,
-summary,
 [role="button"],
 textarea,
 input,
@@ -390,15 +386,11 @@ select {
     box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* 表情菜单（details）展开时内容淡入，避免整块突然出现 */
-.gsc-reactions-menu[open] > * {
-  animation: gsc-enter 160ms cubic-bezier(0.2, 0, 0, 1) both;
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   button,
   a,
-  summary,
   [role="button"],
   textarea,
   input,
