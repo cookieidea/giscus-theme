@@ -136,10 +136,12 @@ body {
 }
 
 /* ── shapes: replace Primer's hairline borders with tone steps ── */
+/* 输入框底色跟外层卡片一致（都用 canvas-default，即页面 surface 色），
+   不再单独用更亮的 subtle，避免在卡片里又浮出一个小色块。 */
 .gsc-comment-box:not(.gsc-comment-box-is-reply) {
   border: 1px solid transparent;
   border-radius: 20px;
-  background-color: var(--color-canvas-subtle);
+  background-color: var(--color-canvas-default);
   overflow: hidden;
 }
 
