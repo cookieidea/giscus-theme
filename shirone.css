@@ -240,6 +240,24 @@ main .gsc-loading-image {
   gap: 0.5rem;
 }
 
+
+/* ── 评论数一行 ──────────────────────────────────────────────────── */
+/* 「– 由 xxx 提供支持」这行署名去掉。 */
+.gsc-left-header em {
+  display: none;
+}
+
+/* 「N 条评论」是链接，默认带下划线，在一行里显成一条多余的横杠。
+   改成悬停才出现下划线。 */
+.gsc-comments-count a {
+  text-decoration: none;
+}
+
+.gsc-comments-count a:hover,
+.gsc-comments-count a:focus-visible {
+  text-decoration: underline;
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.
