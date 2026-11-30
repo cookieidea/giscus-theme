@@ -155,8 +155,15 @@ body {
   background-color: transparent;
 }
 
+/* 输入区自带一圈 border-default 的实边框（#bfadb5），在页面同色底上显得
+   比整体重。改用更淡的 border-muted，只留一个轮廓提示。 */
 .gsc-comment-box-textarea {
   background-color: var(--color-canvas-default);
+  border-color: var(--color-border-muted);
+}
+
+.gsc-comment-box-textarea-extras {
+  border-color: var(--color-border-muted);
 }
 
 .gsc-comment-box-textarea:focus,
