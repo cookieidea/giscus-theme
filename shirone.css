@@ -135,15 +135,17 @@ body {
 }
 
 /* ── shapes: replace Primer's hairline borders with tone steps ── */
+/* 输入框按普通表单渲染：细边框 + 小圆角 + 页面同底色。
+   原来是 M3 卡片做法（独立底色 + 20px 大圆角），在页面里显得像单独嵌进去的一块。 */
 .gsc-comment-box:not(.gsc-comment-box-is-reply) {
-  border: 1px solid transparent;
-  border-radius: 20px;
-  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-default);
+  border-radius: 8px;
+  background-color: var(--color-canvas-default);
   overflow: hidden;
 }
 
 .gsc-comment-box-is-reply {
-  border-radius: 20px;
+  border-radius: 8px;
   background-color: var(--color-canvas-subtle);
   overflow: hidden;
 }
@@ -221,85 +223,6 @@ main .pagination-loader-container {
 
 main .gsc-loading-image {
   background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
-}
-
-
-/* ── 布局微调 ────────────────────────────────────────────────────── */
-/* giscus 在评论数下方又排了一行「– 由 xxx 提供支持」署名，与站点的
-   信息密度不符，去掉。 */
-.gsc-left-header em {
-  display: none;
-}
-
-/* 「N 个表情」自成一行，会把评论输入区整体推低。
-   它与评论数不在同一个 DOM 子树（reactions 在 .gsc-main 下，
-   输入区在 .gsc-comments > .gsc-comment-box 里），flex/grid 合并不了，
-   所以改成绝对定位贴到标题行右侧，主列不再为它留高度。 */
-.gsc-main {
-  position: relative;
-}
-
-.gsc-reactions {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-}
-
-.gsc-reactions-count {
-  margin: 0;
-}
-
-/* 只保留「N 个表情」这个计数徽章：快捷表情按钮与「登录后可添加回应」
-   会把这一小块撑到 58px 高，塞进标题行右侧过于拥挤。计数仍可点击，
-   点开就是完整的表情菜单。 */
-.gsc-direct-reaction-buttons {
-  display: none;
-}
-
-.gsc-reactions-menu summary {
-  white-space: nowrap;
-}
-
-/* 给右侧的反应按钮留出空间，避免与评论数重叠 */
-.gsc-left-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 2rem;
-  padding-inline-end: 11rem;
-}
-
-@media (max-width: 640px) {
-  .gsc-left-header {
-    padding-inline-end: 7rem;
-  }
-
-  .gsc-reactions {
-    max-width: 7rem;
-  }
-}
-
-
-/* ── 融入页面：去掉「独立嵌入模块」的观感 ──────────────────────── */
-/* giscus 默认用 2rem 的模块间距，加上输入框自带一块独立底色，
-   三者叠起来像是被塞进页面的一块第三方组件。这里把它们收拢：
-   间距减半，输入框改用页面同底色 + 细描边，看起来像页面自己的表单。 */
-.gsc-main {
-  gap: 1rem;
-}
-
-.gsc-comment-box:not(.gsc-comment-box-is-reply) {
-  background-color: var(--color-canvas-default);
-  border-color: var(--color-border-muted);
-}
-
-.gsc-reply-box {
-  background-color: var(--color-canvas-default);
-  border: 1px solid var(--color-border-muted);
 }
 
 /* ── M3 token layer ────────────────────────────────────────────────
