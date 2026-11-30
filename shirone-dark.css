@@ -267,6 +267,14 @@ main .gsc-loading-image {
   display: none !important;
 }
 
+
+/* ── tabs 去掉下边框 ─────────────────────────────────────────────── */
+/* 「输入 / 预览」这一行底部原本有一条 1px 分隔线，而选中态按钮的背景
+   正好压在线上，线在按钮位置被顶断，看着像鼓起一块。整条线去掉。 */
+.gsc-comment-box-tabs {
+  border-bottom: 0 !important;
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * This is the injected surface: a host following a live colour scheme
  * replaces the whole block (see the header comment). The values below are
