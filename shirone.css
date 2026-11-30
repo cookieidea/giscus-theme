@@ -19,6 +19,18 @@
  * 中文仍走宿主系统栈：完整中文字体动辄数 MB，为一个评论区加载不划算；
  * 需要完全一致时可自行加 @font-face 覆盖 --shirone-font-cjk。
  * ----------------------------------------------------------------- */
+/* ── 中文正文用字体 ──────────────────────────────────────────────── */
+/* iframe 拿不到宿主的 @font-face，所以这里自带一份 Yozai 子集
+   （GB2312 一级字 + 符号，4534 字符，约 1.2 MB）。
+   与站点正文使用同一个文件，浏览器只需下载一次。 */
+@font-face {
+  font-family: "Yozai";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v2.0.0/fonts/yozai-common.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Outfit";
   font-style: normal;
@@ -122,6 +134,7 @@ main {
 body {
   font-family:
     "Outfit",
+    "Yozai",
     "PingFang SC",
     "Hiragino Sans GB",
     "Noto Sans SC",
