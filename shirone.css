@@ -342,6 +342,25 @@ main .gsc-loading-image {
   }
 }
 
+
+/* ── 回复框高度展开 ──────────────────────────────────────────────── */
+/* 淡入只解决了「突然出现」，回复框插入时下方内容仍被瞬间顶下去。这里用
+   interpolate-size 让 height: auto 可过渡，配合 @starting-style 从 0 高度
+   长出来。两个特性都支持的浏览器才生效，不支持的退回上面的淡入。 */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .gsc-reply-box {
+    overflow: hidden;
+    transition: height 240ms cubic-bezier(0.2, 0, 0, 1);
+    @starting-style {
+      height: 0;
+    }
+  }
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.
