@@ -24,19 +24,27 @@ them in sync.
 ## Usage
 
 Serve the CSS from a CDN. jsDelivr works out of the box and sends the CORS
-headers giscus needs (`<link crossorigin="anonymous">`):
+headers giscus needs (`<link crossorigin="anonymous">`).
 
-```
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-light.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-dark.css
-https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone.css
-```
-
-Pin a tag or commit instead of `@main` if you want the theme frozen:
+**Pin a tag, not `@main`.** jsDelivr caches branch URLs for 12 hours
+(`s-maxage=43200`), so an update pushed to `main` can take half a day to appear —
+and you will spend that time debugging a stylesheet the browser never fetched.
+Tag URLs are immutable, so what you test is what visitors get.
 
 ```
 https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-light.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-dark.css
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone.css
 ```
+
+Pin a commit SHA instead of a tag if you want to track a single unreleased fix:
+
+```
+https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@237085c/shirone-light.css
+```
+
+Using `@main` is fine for quick experiments, just expect the 12-hour lag on
+updates. Bump the tag after changing the CSS so the URL changes with it.
 
 ### Plain `<script>` embed
 
@@ -51,7 +59,7 @@ https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-light.css
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-light.css"
+        data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-light.css"
         data-lang="zh-CN"
         crossorigin="anonymous"
         async>
@@ -62,8 +70,8 @@ For dark mode, swap `data-theme` on the fly:
 
 ```js
 const theme = document.documentElement.classList.contains('dark')
-  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-dark.css'
-  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-light.css';
+  ? 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-dark.css'
+  : 'https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-light.css';
 
 document.querySelector('iframe.giscus-frame')?.contentWindow?.postMessage(
   { giscus: { setConfig: { theme } } },
@@ -87,8 +95,8 @@ giscus:
   categoryId: "DIC_kwDOWAAxjM4DMPJM"
   mapping: "pathname"
   theme:
-    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-light.css"
-    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-dark.css"
+    light: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-light.css"
+    dark: "https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@v1.0.0/shirone-dark.css"
 ```
 
 ## Preview
