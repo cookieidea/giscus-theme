@@ -322,10 +322,6 @@ main .gsc-loading-image {
   animation: gsc-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
-/* 点「回复」弹出的输入框 */
-.gsc-reply-box {
-  animation: gsc-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
-}
 
 /* 表情、评论列表等后续插入的块也统一走这个动画，避免各处节奏不一 */
 .gsc-reactions,
@@ -344,20 +340,29 @@ main .gsc-loading-image {
 
 
 /* ── 回复框高度展开 ──────────────────────────────────────────────── */
-/* 淡入只解决了「突然出现」，回复框插入时下方内容仍被瞬间顶下去。这里用
-   interpolate-size 让 height: auto 可过渡，配合 @starting-style 从 0 高度
-   长出来。两个特性都支持的浏览器才生效，不支持的退回上面的淡入。 */
+/* 淡入只解决了「突然出现」，回复框插入时下方内容仍会被瞬间顶下去。
+   interpolate-size 让 height: auto 也能参与插值（Chrome 129+ 等），
+   于是可以用 keyframes 从 0 高度长到自然高度；不支持该特性的浏览器
+   直接显示，不会更糟。 */
 @supports (interpolate-size: allow-keywords) {
   :root {
     interpolate-size: allow-keywords;
   }
 
+  @keyframes gsc-expand {
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
   .gsc-reply-box {
     overflow: hidden;
-    transition: height 240ms cubic-bezier(0.2, 0, 0, 1);
-    @starting-style {
-      height: 0;
-    }
+    animation: gsc-expand 260ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 }
 
