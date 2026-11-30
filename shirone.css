@@ -364,6 +364,51 @@ main .gsc-loading-image {
   animation: gsc-expand 340ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+
+/* ── 交互过渡 ────────────────────────────────────────────────────── */
+/* giscus 的 base 样式没有任何 transition，所有 hover / focus / active
+   都是瞬变，和站点的 M3 手感不一致。这里统一补上颜色类过渡（不动布局
+   属性，避免引起回流）。 */
+button,
+a,
+summary,
+[role="button"],
+textarea,
+input,
+select {
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 输入区聚焦时边框与底色的变化也走过渡 */
+.gsc-comment-box-textarea {
+  transition:
+    background-color 200ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 表情菜单（details）展开时内容淡入，避免整块突然出现 */
+.gsc-reactions-menu[open] > * {
+  animation: gsc-enter 160ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  summary,
+  [role="button"],
+  textarea,
+  input,
+  select,
+  .gsc-comment-box-textarea,
+  .gsc-reactions-menu[open] > * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.
