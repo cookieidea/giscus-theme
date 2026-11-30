@@ -251,12 +251,12 @@ main .gsc-loading-image {
 /* 「N 条评论」是链接，默认带下划线，在一行里显成一条多余的横杠。
    改成悬停才出现下划线。 */
 .gsc-comments-count a {
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 .gsc-comments-count a:hover,
 .gsc-comments-count a:focus-visible {
-  text-decoration: underline;
+  text-decoration: underline !important;
 }
 
 /* ── M3 token layer ────────────────────────────────────────────────
