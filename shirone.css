@@ -274,6 +274,19 @@ main .gsc-loading-image {
   border-bottom: 0 !important;
 }
 
+
+/* ── 次要链接下划线 ──────────────────────────────────────────────── */
+/* giscus 给 .link-secondary（登录后的「退出登录」等）恒定加了下划线，
+   在一行小字里显眼。改成只有悬停 / 键盘聚焦时出现，和站内其他链接一致。 */
+.link-secondary {
+  text-decoration-line: none !important;
+}
+
+.link-secondary:hover,
+.link-secondary:focus-visible {
+  text-decoration-line: underline !important;
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.
