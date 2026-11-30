@@ -300,6 +300,48 @@ main .gsc-loading-image {
   text-decoration-line: underline !important;
 }
 
+
+/* ── 出现动效 ────────────────────────────────────────────────────── */
+/* giscus 用 React 条件渲染：切「输入/预览」替换的是 .gsc-comment-box-main
+   的子元素，点「回复」则是插入 .gsc-reply-box。两者都是新节点直接出现，
+   没有任何过渡。这里给新出现的节点加一段淡入 + 轻微上移，
+   时长和缓动与站点一致（M3 emphasized-decelerate）。 */
+@keyframes gsc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 输入 / 预览 切换时的内容区（只作用于新插入的子节点） */
+.gsc-comment-box-main > * {
+  animation: gsc-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* 点「回复」弹出的输入框 */
+.gsc-reply-box {
+  animation: gsc-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* 表情、评论列表等后续插入的块也统一走这个动画，避免各处节奏不一 */
+.gsc-reactions,
+.gsc-comments {
+  animation: gsc-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsc-comment-box-main > *,
+  .gsc-reply-box,
+  .gsc-reactions,
+  .gsc-comments {
+    animation: none !important;
+  }
+}
+
 /* ── M3 token layer ────────────────────────────────────────────────
  * Same token contract as the split files, with the dark values switched by
  * the media query instead of by a separate stylesheet.
