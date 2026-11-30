@@ -136,17 +136,15 @@ body {
 }
 
 /* ── shapes: replace Primer's hairline borders with tone steps ── */
-/* 输入框按普通表单渲染：细边框 + 小圆角 + 页面同底色。
-   原来是 M3 卡片做法（独立底色 + 20px 大圆角），在页面里显得像单独嵌进去的一块。 */
 .gsc-comment-box:not(.gsc-comment-box-is-reply) {
-  border: 1px solid var(--color-border-default);
-  border-radius: 8px;
-  background-color: var(--color-canvas-default);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background-color: var(--color-canvas-subtle);
   overflow: hidden;
 }
 
 .gsc-comment-box-is-reply {
-  border-radius: 8px;
+  border-radius: 20px;
   background-color: var(--color-canvas-subtle);
   overflow: hidden;
 }
@@ -224,6 +222,14 @@ main .pagination-loader-container {
 
 main .gsc-loading-image {
   background-image: url("https://github.githubassets.com/images/mona-loading-dark.gif");
+}
+
+
+/* ── 顶部两行收拢 ────────────────────────────────────────────────── */
+/* 「N 个表情」和「N 条评论」原本被 giscus 的 2rem 模块间距拉开，
+   中间空得像个分隔带。收到 0.5rem，让它们直接连在评论区最上方。 */
+.gsc-main {
+  gap: 0.5rem;
 }
 
 /* ── M3 token layer ────────────────────────────────────────────────
