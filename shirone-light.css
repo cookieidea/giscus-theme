@@ -345,20 +345,24 @@ main .gsc-loading-image {
    interpolate-size 让 height: auto 也能参与插值（Chrome 129+ 等），
    于是可以用 keyframes 从 0 高度长到自然高度；不支持该特性的浏览器
    直接显示，不会更糟。 */
+/* max-height 是高度动画唯一不依赖 JS 的做法，但目标值必须贴近实际高度，
+   否则曲线前段一冲就"到顶"，看起来仍是硬切。回复框通常在 10rem 上下，
+   这里取 16rem 留余量，并配一段前段较慢的缓动；
+   不加 fill-mode，动画结束后 max-height 回到 none，长内容不会被裁。 */
 @keyframes gsc-expand {
   from {
     max-height: 0;
     opacity: 0;
   }
   to {
-    max-height: 32rem;
+    max-height: 16rem;
     opacity: 1;
   }
 }
 
 .gsc-reply-box {
   overflow: hidden;
-  animation: gsc-expand 260ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation: gsc-expand 340ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ── M3 token layer ────────────────────────────────────────────────
