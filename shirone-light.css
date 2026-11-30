@@ -1,0 +1,186 @@
+/*!
+ * Shirone theme for giscus — light
+ * A Material 3 Expressive palette matched to the Shirone blog theme.
+ *
+ * Usage:
+ *   data-theme="https://cdn.jsdelivr.net/gh/cookieidea/giscus-theme@main/shirone-light.css"
+ *
+ * MIT License · Copyright (c) 2026 CookieIdea
+ */
+
+main {
+  /* ── syntax highlighting ─────────────────────────────────────── */
+  --color-prettylights-syntax-comment: #86777e;
+  --color-prettylights-syntax-constant: #6d567e;
+  --color-prettylights-syntax-entity: #824f6e;
+  --color-prettylights-syntax-storage-modifier-import: #3b2f35;
+  --color-prettylights-syntax-entity-tag: #3f6b4f;
+  --color-prettylights-syntax-keyword: #a8364b;
+  --color-prettylights-syntax-string: #4f2340;
+  --color-prettylights-syntax-variable: #8a5a1f;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #6e0523;
+  --color-prettylights-syntax-invalid-illegal-text: #fff7f8;
+  --color-prettylights-syntax-invalid-illegal-bg: #a8364b;
+  --color-prettylights-syntax-carriage-return-text: #fff7f8;
+  --color-prettylights-syntax-carriage-return-bg: #a8364b;
+  --color-prettylights-syntax-string-regexp: #3f6b4f;
+  --color-prettylights-syntax-markup-list: #8a5a1f;
+  --color-prettylights-syntax-markup-heading: #824f6e;
+  --color-prettylights-syntax-markup-italic: #3b2f35;
+  --color-prettylights-syntax-markup-bold: #3b2f35;
+  --color-prettylights-syntax-markup-deleted-text: #6e0523;
+  --color-prettylights-syntax-markup-deleted-bg: #ffd9de;
+  --color-prettylights-syntax-markup-inserted-text: #2f5a3f;
+  --color-prettylights-syntax-markup-inserted-bg: #dcf2e4;
+  --color-prettylights-syntax-markup-changed-text: #8a5a1f;
+  --color-prettylights-syntax-markup-changed-bg: #fdf0d5;
+  --color-prettylights-syntax-markup-ignored-text: #3b2f35;
+  --color-prettylights-syntax-markup-ignored-bg: #f0dee5;
+  --color-prettylights-syntax-meta-diff-range: #6d567e;
+  --color-prettylights-syntax-brackethighlighter-angle: #695b62;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #bfadb5;
+
+  /* ── surfaces (M3 tone ladder) ───────────────────────────────── */
+  --color-canvas-default: #fff8f9;
+  --color-canvas-overlay: #ffffff;
+  --color-canvas-inset: #faeaf0;
+  --color-canvas-subtle: #fff0f5;
+
+  /* ── text ────────────────────────────────────────────────────── */
+  --color-fg-default: #3b2f35;
+  --color-fg-muted: #695b62;
+  --color-fg-subtle: #86777e;
+
+  /* ── outlines ────────────────────────────────────────────────── */
+  --color-border-default: #e6d5dd;
+  --color-border-muted: #f0dee5;
+  --color-neutral-muted: rgb(134 119 126 / 15%);
+
+  /* ── primary (the blog's hue-345 seed) ───────────────────────── */
+  --color-accent-fg: #824f6e;
+  --color-accent-emphasis: #824f6e;
+  --color-accent-muted: rgb(130 79 110 / 35%);
+  --color-accent-subtle: #fdbce1;
+
+  /* ── semantic states ─────────────────────────────────────────── */
+  --color-success-fg: #3f6b4f;
+  --color-attention-fg: #8a5a1f;
+  --color-attention-muted: rgb(196 150 60 / 35%);
+  --color-attention-subtle: #fdf0d5;
+  --color-danger-fg: #a8364b;
+  --color-danger-muted: rgb(168 54 75 / 35%);
+  --color-danger-subtle: #ffd9de;
+
+  /* ── shadows: M3E keeps elevation flat ───────────────────────── */
+  --color-primer-shadow-inset: 0 0 transparent;
+  --color-scale-gray-1: #f5e4ea;
+  --color-scale-blue-1: #fdbce1;
+  --color-social-reaction-bg-hover: #f5e4ea;
+  --color-social-reaction-bg-reacted-hover: #fdbce1;
+}
+
+/* ── typography ────────────────────────────────────────────────── */
+body {
+  background-color: var(--color-canvas-default);
+  font-family:
+    "Outfit",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Noto Sans SC",
+    "Microsoft YaHei",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── shapes: replace Primer's hairline borders with tone steps ── */
+.gsc-comment-box:not(.gsc-comment-box-is-reply) {
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background-color: var(--color-canvas-subtle);
+  overflow: hidden;
+}
+
+.gsc-comment-box-is-reply {
+  border-radius: 20px;
+  background-color: var(--color-canvas-subtle);
+  overflow: hidden;
+}
+
+.gsc-comment-box-tabs {
+  border-bottom: 1px solid var(--color-border-muted);
+  background-color: transparent;
+}
+
+.gsc-comment-box-textarea {
+  background-color: var(--color-canvas-default);
+}
+
+.gsc-comment-box-textarea:focus,
+.gsc-comment-box-textarea:focus-visible {
+  border-color: var(--color-accent-emphasis);
+  outline: 2px solid var(--color-accent-muted);
+  outline-offset: 0;
+}
+
+.gsc-reply-box {
+  border-radius: 20px;
+  background-color: var(--color-canvas-subtle);
+  overflow: hidden;
+}
+
+/* ── avatars pick up the M3 corner language ───────────────────── */
+.gsc-comment-author-avatar,
+.gsc-reply-author-avatar {
+  border-radius: 14px;
+  border: 1px solid var(--color-border-muted);
+}
+
+/* ── reaction chips become tonal pills ────────────────────────── */
+.gsc-reactions-button,
+.gsc-social-reaction-summary-item {
+  border-radius: 999px;
+}
+
+.gsc-social-reaction-summary-item {
+  border-color: var(--color-border-muted);
+  background-color: var(--color-canvas-subtle);
+}
+
+/* ── buttons: filled primary + pill geometry ──────────────────── */
+main .btn {
+  border-radius: 999px;
+}
+
+main .btn-primary {
+  background-color: var(--color-accent-emphasis);
+  border-color: transparent;
+  color: #fff7f8;
+}
+
+main .btn-primary:hover:not(:disabled) {
+  background-color: #6d3f5c;
+  border-color: transparent;
+}
+
+main .btn:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 2px;
+}
+
+/* ── timeline spine ───────────────────────────────────────────── */
+.gsc-tl-line {
+  background-color: var(--color-border-muted);
+}
+
+/* ── loading states ───────────────────────────────────────────── */
+main .pagination-loader-container {
+  background-image: url("https://github.com/images/modules/pulls/progressive-disclosure-line.svg");
+}
+
+main .gsc-loading-image {
+  background-image: url("https://github.githubassets.com/images/mona-loading-default.gif");
+}
